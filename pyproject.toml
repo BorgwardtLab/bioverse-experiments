@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cath-alphafold-manifest"
+version = "0.1.0"
+description = "Build ProteinInvBench CATH 4.2 manifest on AlphaFold structures"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+build-cath-alphafold-manifest = "cath_alphafold_manifest.build:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
