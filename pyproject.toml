@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cath-af-manifest"
+version = "0.1.0"
+description = "Recreate the ProteinInvBench CATH 4.2 dataset on AlphaFold structures"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+cath-af-manifest = "cath_af_manifest.cli:main"
+
+[tool.setuptools]
+packages = ["cath_af_manifest"]
