@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "afcath-manifest"
+version = "0.1.0"
+description = "Build ProteinInvBench CATH 4.2 on AlphaFold dataset manifests"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+build-afcath-manifest = "afcath_manifest.build:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["afcath_manifest*"]
