@@ -1,0 +1,20 @@
+description: >
+  ProteinInvBench CATH 4.2 chains projected onto AlphaFold Swiss-Prot
+  structures for the fixed 80-chain task subsample.
+citation:
+  - |
+    ProteinInvBench CATH 4.2 subset with CATH 4.2 SEQRES boundaries,
+    SIFTS UniProt mappings, and AlphaFold DB Swiss-Prot structures.
+adapter: .afcath_dataset.AfcathSubsampleAdapter
+transforms:
+  - ResolveCathDomain:
+      pick: closest_sequence_length
+  - ProjectRangesThroughSifts
+  - AttachAlphaFoldStructure:
+      name: swissprot_pdb
+      version: v4
+      api_fallback: true
+      api_workers: 1
+  - ReplaceWithStructureFile
+  - CropResiduesToRanges
+online: false
