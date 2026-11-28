@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proteininvbench-alphafold"
+version = "0.1.0"
+description = "Recreate ProteinInvBench CATH 4.2 entries on AlphaFold Swiss-Prot structures"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+build-cath42-manifest = "proteininvbench_alphafold.build:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
