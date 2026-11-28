@@ -1,0 +1,12 @@
+description: Recreated ProteinInvBench CATH 4.2 domains on AlphaFold structures
+  for the fixed 80-chain task subsample.
+adapter: .afcath_dataset.LocalProteinInvBenchCath42Adapter
+transforms:
+  - ResolveCathDomain: null
+  - ProjectRangesThroughSifts: null
+  - AttachAlphaFoldStructure:
+      name: swissprot_pdb
+      version: v4
+      api_fallback: true
+  - ReplaceWithStructureFile: null
+  - CropResiduesToRanges: null
