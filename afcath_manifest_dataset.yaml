@@ -1,0 +1,17 @@
+description: Rebuild of the ProteinInvBench CATH 4.2 subset on AlphaFold structures.
+citation:
+  - |
+    ProteinInvBench CATH 4.2 chains with CATH 4.2 SEQRES domain boundaries
+    projected through SIFTS onto AlphaFold Swiss-Prot structures.
+adapter:
+  ProteinInvBenchAdapter:
+    sort: false
+transforms:
+  - ResolveCathDomain
+  - ProjectRangesThroughSifts
+  - AttachAlphaFoldStructure:
+      name: swissprot_pdb
+      version: v4
+      api_fallback: true
+  - ReplaceWithStructureFile
+  - CropResiduesToRanges
