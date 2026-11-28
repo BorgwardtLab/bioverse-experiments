@@ -1,0 +1,12 @@
+description: AlphaFold-cropped CATH 4.2 domains for the fixed ProteinInvBench subset.
+citation: 'Li et al. "ProteinInvBench: Benchmarking Protein Inverse Folding on Diverse Structures."'
+adapter: .bioverse_task.adapter.LocalProteinInvBenchCath42Adapter
+transforms:
+  - ResolveCathDomain: null
+  - ProjectRangesThroughSifts: null
+  - AttachAlphaFoldStructure:
+      name: swissprot_pdb
+      version: v4
+      api_fallback: true
+  - ReplaceWithStructureFile: null
+  - CropResiduesToRanges: null
