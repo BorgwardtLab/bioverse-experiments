@@ -1,0 +1,15 @@
+description: ProteinInvBench CATH 4.2 domains on AlphaFold Swiss-Prot v4 structures.
+adapter:
+  .adapters.protein_inv_bench_chains.ProteinInvBenchChainsAdapter:
+    sort: false
+transforms:
+  - ResolveCathDomain:
+      pick: closest_sequence_length
+  - ProjectRangesThroughSifts: null
+  - AttachAlphaFoldStructure:
+      name: swissprot_pdb
+      version: v4
+      api_fallback: true
+  - ReplaceWithStructureFile: null
+  - CropResiduesToRanges: null
+online: false
