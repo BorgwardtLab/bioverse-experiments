@@ -1,0 +1,30 @@
+description: >-
+  ProteinInvBench CATH 4.2 chains recreated on AlphaFold Swiss-Prot v4
+  structures. Each ProteinInvBench entry is a PDB chain whose released
+  structure is a CATH domain; the domain's SEQRES boundaries are resolved
+  against CATH 4.2, projected through SIFTS onto UniProt residue numbers, and
+  used to crop the AlphaFold model of that accession (local Swiss-Prot v4
+  file, or the AlphaFold API as a fallback). Chains with no resolvable
+  domain, UniProt accession, or AlphaFold structure are dropped.
+citation:
+- >-
+  Li et al. "ProteinInvBench: Benchmarking Protein Inverse Folding on
+  Diverse Structures." (ProteinInvBench repository; see A4Bio/ProteinInvBench
+  for the current citation).
+- >-
+  Jumper et al. "Highly accurate protein structure prediction with
+  AlphaFold." Nature 596, 583-589 (2021).
+  https://doi.org/10.1038/s41586-021-03819-2
+- >-
+  Dana et al. "SIFTS: updated Structure Integration with Function, Taxonomy
+  and Sequences resource." Nucleic Acids Research 47, D482-D489 (2019).
+- >-
+  Sillitoe et al. "CATH: increased structural coverage of functional space."
+  Nucleic Acids Research 49, D266-D273 (2021).
+adapter: ProteinInvBenchAdapter
+transforms:
+- ResolveCathDomain
+- ProjectRangesThroughSifts
+- AttachAlphaFoldStructure
+- ReplaceWithStructureFile
+- CropResiduesToRanges
