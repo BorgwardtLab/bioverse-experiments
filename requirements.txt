@@ -1,0 +1,3 @@
+# bioverse-ml, installed editable from the sibling `bioverse` checkout in
+# this workspace (../bioverse relative to this repository).
+-e ../bioverse
