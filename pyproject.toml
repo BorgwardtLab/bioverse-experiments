@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bioverse-experiments-cath-manifest"
+version = "0.1.0"
+description = "Build ProteinInvBench CATH 4.2 dataset_manifest.jsonl with Bioverse"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "bioverse-ml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
