@@ -1,0 +1,15 @@
+description: ProteinInvBench CATH 4.2 chains remapped onto cropped AlphaFold structures.
+citation: ProteinInvBench + CATH 4.2 + SIFTS + AlphaFold DB.
+online: false
+adapter:
+  .protein_invbench_alphafold.ProteinInvBenchRawAdapter:
+transforms:
+  - ResolveCathDomain
+  - ProjectRangesThroughSifts
+  - AttachAlphaFoldStructure:
+      name: swissprot_pdb
+      version: v4
+      api_fallback: true
+      api_workers: 4
+  - ReplaceWithStructureFile
+  - CropResiduesToRanges
