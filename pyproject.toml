@@ -1,0 +1,18 @@
+[project]
+name = "bioverse-experiments-invbench-cath"
+version = "0.1.0"
+description = "ProteinInvBench CATH 4.2 on AlphaFold manifest builder"
+requires-python = ">=3.10"
+dependencies = [
+    "bioverse-ml",
+    "numpy",
+    "awkward",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: uses staged raw data under raw/",
+]
