@@ -1,0 +1,18 @@
+description: CATH 4.2 domains cropped from AlphaFold Swiss-Prot v4 structures for ProteinInvBench chains.
+citation:
+- Li et al. "ProteinInvBench: Benchmarking Protein Inverse Folding on Diverse Structures."
+- Jumper et al. "Highly accurate protein structure prediction with AlphaFold." Nature 596, 583–589 (2021).
+adapter:
+  ProteinInvBenchAdapter:
+    sort: false
+transforms:
+- ResolveCathDomain:
+    pick: closest_sequence_length
+- ProjectRangesThroughSifts:
+- AttachAlphaFoldStructure:
+    name: swissprot_pdb
+    version: v4
+    api_fallback: true
+    api_workers: 8
+- ReplaceWithStructureFile:
+- CropResiduesToRanges:
