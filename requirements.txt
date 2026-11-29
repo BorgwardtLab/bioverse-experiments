@@ -1,0 +1,5 @@
+# Pinned to the bioverse commit that adds the D_AFC42U dataset config
+# (ProteinInvBench CATH 4.2 chains recreated on cropped AlphaFold Swiss-Prot
+# v4 structures): branch cursor/cath-alphafold-dataset-eb77 on
+# https://github.com/BorgwardtLab/bioverse.
+bioverse-ml @ git+https://github.com/BorgwardtLab/bioverse.git@cbbeb2cc0b6f4d100017e72cbc14de504c6222ef

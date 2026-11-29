@@ -1,0 +1,4 @@
+.bioverse/
+__pycache__/
+*.pyc
+.venv/
